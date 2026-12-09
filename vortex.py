@@ -16,7 +16,8 @@ if hasattr(sys.stdout, 'reconfigure'):
         pass
 
 from vortex_engine import DownloadTask, format_size, format_speed, format_eta
-from vortex_idm_ui import VortexIDM
+# VortexIDM is imported lazily inside run_gui() so CLI mode does not
+# require the GUI (tkinter) dependencies.
 
 def run_cli(url, output_dir, filename, threads):
     print("=" * 60)
